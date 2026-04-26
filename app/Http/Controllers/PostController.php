@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Http\Controllers;
 
 use App\Models\Post;
@@ -11,7 +10,6 @@ class PostController extends Controller
     {
         return response()->json(Post::all());
     }
-
     public function store (Request $request)
     {
         $this->validate($request, [
@@ -26,14 +24,12 @@ class PostController extends Controller
     {
         return response()->json(Post::findOrFail($id));
     }
-
     public function update(Request $request, $id)
     {
         $post = Post::findOrFail($id);
         $post->update($request->all());
         return response()->json($post);
     }
-
     public function destroy($id)
     {
         Post::destroy($id);
